@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DQXI 3DS English translation: CIA patcher</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <nav class="top small"><a href="../">Project page</a> · <a href="https://github.com/World-Tree-Translation/DragonQuestXI3DSTranslation/releases">Downloads</a> · <a href="../cia-patcher/">Python patcher</a></nav>
+  <h1>Dragon Quest XI (3DS): English translation</h1>
+  <p class="lead">Applies the translation to <strong>your own</strong> decrypted CIA of the Japanese
+  game and gives you a new CIA. Everything happens in this page: your game is never uploaded.</p>
+
+  <ol class="steps">
+    <li>
+      <label for="cia">Your game: a <strong>decrypted</strong> CIA of the base game (title 0004000000199200)</label>
+      <input type="file" id="cia" accept=".cia">
+      <details><summary>How to get it with GodMode9</summary>
+        <ul>
+          <li><em>Game card:</em> insert it, open GodMode9 (hold START while powering on), go to
+            <code>[C:] GAMECART</code>, press A on the <code>.3ds</code> file &gt; <em>NCSD image options…</em> &gt;
+            <em>Build CIA from file</em>.</li>
+          <li><em>eShop / installed game:</em> HOME in GodMode9 &gt; <em>Title manager</em> &gt;
+            <code>[A:] SD CARD</code> &gt; Dragon Quest XI &gt; <em>Build CIA (standard)</em>.</li>
+          <li>Then press A on the new <code>.cia</code> in <code>sd:/gm9/out/</code> &gt; <em>CIA image options…</em> &gt;
+            <em>Decrypt file (SD output)</em>. If GodMode9 says it is already decrypted, keep it as is.</li>
+        </ul>
+        Use the base game, not the update (0004000E00199200).
+      </details>
+    </li>
+    <li>
+      <div id="latest-box" hidden>
+        <label class="opt"><input type="radio" name="src" id="src-latest" checked> The latest translation patch: <strong id="latest-name"></strong></label>
+        <p id="latest-state" class="small"></p>
+        <label class="opt"><input type="radio" name="src" id="src-file"> Another patch file</label>
+      </div>
+      <label for="patch" id="patch-label">The translation patch (<code>.dqxipatch</code>), from the <a href="https://github.com/World-Tree-Translation/DragonQuestXI3DSTranslation/releases">latest release</a></label>
+      <input type="file" id="patch" accept=".dqxipatch">
+      <p class="small">Compare its SHA-256, shown below once chosen, with the one published next to the download.</p>
+      <p id="patch-sha" class="mono small"></p>
+    </li>
+    <li>
+      <button id="go" disabled>Make the English CIA</button>
+      <span class="small" id="save-mode"></span>
+    </li>
+  </ol>
+
+  <section id="run" hidden>
+    <ol id="stages" class="stages">
+      <li>Checking your game</li>
+      <li>Applying the translation</li>
+      <li>Building the new CIA</li>
+      <li>Verifying the new CIA</li>
+      <li>Saving the file</li>
+    </ol>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar-box">
+      <div id="bar"></div><span id="pct">0%</span>
+    </div>
+    <p id="stage" class="stage-line">Starting...</p>
+    <p class="small">Keep this page open until the end; it takes a few minutes.</p>
+    <p id="result"></p>
+    <pre id="log"></pre>
+  </section>
+
+  <section class="small notes">
+    <h2>Good to know</h2>
+    <ul>
+      <li>It takes a few minutes and needs a recent desktop browser (Chrome, Edge, Firefox, Safari).
+        The game (2.7 GB) is read several times: every file is checked before and after.</li>
+      <li>Install the result with FBI on a 3DS with Luma3DS. Do not keep the LayeredFS version
+        (<code>luma/titles/0004000000199200</code>) next to it.</li>
+      <li>This translation is free. <strong>Do not share the CIA you make</strong>: it contains the game.</li>
+      <li>Prefer a script? The same patch works with <code>dqxi_cia_patcher.py</code> (Python 3.10+).</li>
+    </ul>
+  </section>
+  <footer class="small">World Tree Translation. A fan translation, not affiliated with Square Enix or Nintendo.</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

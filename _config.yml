@@ -1,0 +1,6 @@
+# GitHub Pages: built and published by the Action .github/workflows/pages.yml
+# (Settings > Pages > Build and deployment > Source: "GitHub Actions").
+# README.md becomes the project page; the web CIA patcher is served at /patcher/, with the CIA
+# patch of the latest release (patcher/patches/, written by the Action, never committed).
+title: Dragon Quest XI (3DS) - English translation
+description: World Tree Translation

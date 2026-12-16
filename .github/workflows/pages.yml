@@ -1,0 +1,48 @@
+# Builds and publishes the site (GitHub Pages): the project page (README.md), the web patcher with
+# the CIA patch of the latest release, and the Python patcher.
+# Settings > Pages > Build and deployment > Source: "GitHub Actions".
+# Runs when a release is published, edited or deleted, when main changes, and by hand (Actions tab).
+# Source: dqxi-cia-patcher/site/pages.yml, copied to .github/workflows/pages.yml.
+name: Site
+
+on:
+  release:
+    types: [published, edited, deleted]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: CIA patch of the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/latest_patch.py --site .
+      - uses: actions/configure-pages@v5
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
